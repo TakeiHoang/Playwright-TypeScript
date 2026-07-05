@@ -1,0 +1,1 @@
+// Use this config when test for mobile only
