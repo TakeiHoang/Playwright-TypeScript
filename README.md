@@ -26,14 +26,15 @@ A scalable UI automation framework built with **Playwright + TypeScript** follow
 
 ```text
 .
-├── docs/
+├── document/
 ├── tests/
 ├── poms/
 ├── fixtures/
 ├── utils/
-├── config/
 ├── .github/
 ├── playwright.config.ts
+├── playwright.desktop.config.ts
+├── playwright.mobile.config.ts
 └── README.md
 ```
 
@@ -170,16 +171,16 @@ Artifacts uploaded:
 ```
 Tests
     │
-    ▼
+    │
 Fixtures
     │
-    ▼
+    │
 Page Objects
     │
-    ▼
+    │
 Components
     │
-    ▼
+    │
 Playwright
 ```
 
@@ -198,8 +199,18 @@ Playwright
 ---
 
 # Screenshots
+- Pipeline summary
+<img width="1949" height="554" alt="image" src="https://github.com/user-attachments/assets/5e044532-c3c6-47bf-96d4-71bfdcca7b13" />
 
+- Failed pipeline
+<img width="1216" height="1244" alt="image" src="https://github.com/user-attachments/assets/0bf8e14c-1a15-4b03-8d8c-707030712ea2" />
 
+- Passed pipeline
+<img width="1409" height="1235" alt="image" src="https://github.com/user-attachments/assets/6b8e75fe-bf4c-420d-9053-cce91ce1ba8b" />
+
+- Artifact generate
+<img width="2056" height="940" alt="image" src="https://github.com/user-attachments/assets/00eba83c-364f-4a1f-bec8-e0713e8edfc5" />
+<img width="2137" height="1005" alt="image" src="https://github.com/user-attachments/assets/bb1ae8d5-ffe7-4cf4-9cb4-e97d1309cc1b" />
 
 ---
 
