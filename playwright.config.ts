@@ -12,7 +12,11 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 10 : 5,
 
-  reporter: [["html", { open: "never" }], ["list"], ["allure-playwright"]],
+  reporter: [
+    ["html", { open: "never", outputFolder: 'playwright-report' }],
+    ["list"],
+    ["allure-playwright"]
+  ],
 
   use: {
     baseURL: process.env.BASE_URL,

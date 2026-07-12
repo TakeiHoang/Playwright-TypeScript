@@ -20,8 +20,13 @@
     "test": "tests"
   },
   "lint-staged": {
-    "*.{ts,tsx}": ["eslint --fix", "prettier --write"],
-    "*.{json,md}": ["prettier --write"]
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
   },
   "scripts": {
     "lint": "eslint .",
@@ -29,13 +34,17 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "type-check": "tsc --noEmit",
+
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean",
+    "allure:open": "allure open allure-report",
+
     "test": "playwright test",
-    "test:desktop": "playwright test --config=playwright.desktop.config.ts",
-    "test:mobile": "playwright test --config=playwright.mobile.config.ts",
+    "test:desktop": "playwright test --project=desktop",
+    "test:mobile": "playwright test --project=mobile",
     "test:smoke": "playwright test --grep @smoke",
     "test:regression": "playwright test --grep @regression",
     "test:e2e": "playwright test --grep @e2e",
-    "report": "playwright show-report",
     "prepare": "husky"
   },
   "dependencies": {
@@ -49,6 +58,7 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.61.1",
     "@types/node": "^26.1.0",
+    "allure-commandline": "^2.43.0",
     "allure-playwright": "^3.10.2",
     "dotenv": "^17.4.2",
     "eslint": "^10.7.0",
