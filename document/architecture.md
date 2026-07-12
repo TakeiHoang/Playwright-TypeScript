@@ -4,43 +4,6 @@
 
 This project follows a layered architecture based on the **Page Object Model (POM)** and **Playwright Fixtures** to ensure scalability, maintainability, and code reusability.
 
-```text
-                    +----------------------+
-                    |      Test Cases      |
-                    |  (Smoke/Regression)  |
-                    +----------+-----------+
-                               |
-                               |
-                    +----------------------+
-                    |      Fixtures        |
-                    | Dependency Injection |
-                    +----------+-----------+
-                               |
-                               |
-                    +----------------------+
-                    |    Page Objects      |
-                    | Business Workflows   |
-                    +----------+-----------+
-                               |
-                               |
-                    +----------------------+
-                    |      Components      |
-                    | Shared UI Elements   |
-                    +----------+-----------+
-                               |
-                               |
-                    +----------------------+
-                    |      Base Layer      |
-                    | BasePage / Component |
-                    +----------+-----------+
-                               |
-                               |
-                    +----------------------+
-                    |      Playwright      |
-                    | Browser Automation   |
-                    +----------------------+
-```
-
 ---
 
 # Folder Structure
