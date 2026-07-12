@@ -5,49 +5,78 @@ on:
     branches:
       - main
       - develop
+
   workflow_dispatch:
 
 jobs:
   smoke:
-    timeout-minutes: 30
+    name: Smoke Test
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+
     env:
       BASE_URL: ${{ secrets.BASE_URL }}
       USERNAME: ${{ secrets.USERNAME }}
       PASSWORD: ${{ secrets.PASSWORD }}
+
     steps:
       - name: Checkout Source
         uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
+      - name: Get Playwright Version
+        id: playwright-version
+        run: |
+          echo "version=$(npx playwright --version | awk '{print $2}')" >> $GITHUB_OUTPUT
+
+      - name: Cache Playwright Browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+
       - name: Install Dependencies
         run: npm ci
+
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - name: Run Smoke Test
+
+      - name: Type Check
+        run: npm run type-check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run Smoke Tests
         run: npm run test:smoke
+
       - name: Generate Allure Report
         if: always()
-        run: |
-          npm install -g allure-commandline
-          allure generate allure-results --clean -o allure-report
+        run: npm run allure:generate
+
       - name: Upload Playwright Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-smoke-report
           path: playwright-report
+          retention-days: 14
+
       - name: Upload Allure Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: allure-smoke-report
           path: allure-report
+          retention-days: 14

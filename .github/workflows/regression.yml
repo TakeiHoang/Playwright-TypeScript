@@ -2,43 +2,79 @@ name: UI Regression Test
 
 on:
   schedule:
-    - cron: '0 17 * * *'
+    - cron: "0 18 * * *"
+
   workflow_dispatch:
 
 jobs:
   regression:
+    name: Regression Test
     runs-on: ubuntu-latest
     timeout-minutes: 60
+
     env:
       BASE_URL: ${{ secrets.BASE_URL }}
       USERNAME: ${{ secrets.USERNAME }}
       PASSWORD: ${{ secrets.PASSWORD }}
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps
-      - uses: actions/setup-java@v4
+
+      - name: Get Playwright Version
+        id: playwright-version
+        run: |
+          echo "version=$(npx playwright --version | awk '{print $2}')" >> $GITHUB_OUTPUT
+
+      - name: Cache Playwright Browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - name: Run Regression
+
+      - name: Type Check
+        run: npm run type-check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run Regression Tests
         run: npm run test:regression
-      - name: Generate Allure
+
+      - name: Generate Allure Report
         if: always()
-        run: |
-          npm install -g allure-commandline
-          allure generate allure-results --clean -o allure-report
-      - uses: actions/upload-artifact@v4
+        run: npm run allure:generate
+
+      - name: Upload Playwright Report
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: regression-report
+          name: playwright-regression-report
           path: playwright-report
-      - uses: actions/upload-artifact@v4
+          retention-days: 14
+
+      - name: Upload Allure Report
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: allure-regression
+          name: allure-regression-report
           path: allure-report
+          retention-days: 14
